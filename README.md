@@ -1,5 +1,7 @@
 # Tradução Professor Layton NWS
 
+🌐 **Site:** https://lfguerino.github.io/traducao-pt-br-professor-layton-new-world-steam/
+
 Tradução de fã para **português do Brasil** do jogo **Professor Layton and the New World of Steam** (versão Steam, PC).
 
 > Projeto não oficial, sem vínculo com a LEVEL-5. Você precisa ter o jogo original.
@@ -86,6 +88,7 @@ installer/build_installer.sh 0.9-beta   # gera release/Instalar_..._v0.9-beta.ex
 | `faltando.py`, `status.py`, `cats.py` | auditoria e estatísticas da tradução |
 | `rewrap.py` | reajusta as quebras de linha de textos longos |
 | `installer/` | instalador gráfico (C# WinForms) |
+| `docs/` | landing page publicada no GitHub Pages |
 | `fontes/` | fonte Luckiest Guy (licença Apache 2.0, ver `fontes/LuckiestGuy-LICENSE.txt`) |
 
 ## Créditos
