@@ -1,19 +1,18 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- Consentimento (LGPD) — Google Consent Mode v2: tudo negado até o visitante aceitar -->
+<!-- Consentimento (LGPD): o Google Tag Manager/Analytics SÓ carrega depois que o visitante aceita -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-var __c=null;try{__c=localStorage.getItem('cookie-consent')}catch(e){}
-gtag('consent','default',{analytics_storage:__c==='granted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
-</script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+window.loadGTM=function(){if(window.__gtmLoaded)return;window.__gtmLoaded=true;
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-W99JPSN7');</script>
-<!-- End Google Tag Manager -->
+})(window,document,'script','dataLayer','GTM-W99JPSN7');};
+try{if(localStorage.getItem('cookie-consent')==='granted')loadGTM()}catch(e){}
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Professor Layton and the New World of Steam em Português (PT-BR) — Tradução grátis</title>
@@ -282,10 +281,6 @@ footer a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W99JPSN7"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 
 <nav id="nav">
   <div class="wrap">
@@ -531,7 +526,8 @@ document.querySelectorAll('.ba').forEach(c=>c.addEventListener('click',()=>c.cla
   const get=()=>{try{return localStorage.getItem('cookie-consent')}catch(e){return null}};
   const set=v=>{try{localStorage.setItem('cookie-consent',v)}catch(e){}};
   const hide=()=>box.classList.remove('show');
-  const decide=v=>{set(v);gtag('consent','update',{analytics_storage:v});dataLayer.push({event:'consent_'+v});hide()};
+  const wipe=()=>document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>n.startsWith('_ga')).forEach(n=>{for(const d of ['',location.hostname,'.'+location.hostname])document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(d?'; domain='+d:'')});
+  const decide=v=>{set(v);if(v==='granted')loadGTM();else wipe();hide()};
   document.getElementById('c-yes').onclick=()=>decide('granted');
   document.getElementById('c-no').onclick=()=>decide('denied');
   document.getElementById('c-x').onclick=hide;            // fechar sem escolher: volta na próxima visita
