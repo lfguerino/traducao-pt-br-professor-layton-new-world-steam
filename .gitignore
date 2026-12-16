@@ -1,0 +1,8 @@
+# Saídas de build
+_build/
+release/
+installer/build/
+__pycache__/
+# Arquivos extraídos do jogo (direitos da LEVEL-5) — gerados localmente pelo build
+textmaster_all.json
+imagens/orig/
