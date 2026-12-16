@@ -295,7 +295,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="#antes-depois">Antes e depois</a>
       <a href="#instalar">Instalar</a>
       <a href="#faq">Dúvidas</a>
-      <a class="btn btn-primary btn-sm" href="https://github.com/lfguerino/traducao-pt-br-professor-layton-new-world-steam/releases/latest">Baixar</a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/lfguerino/traducao-pt-br-professor-layton-new-world-steam/releases/latest" data-dl="nav">Baixar</a>
     </div>
   </div>
 </nav>
@@ -308,7 +308,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h1 class="display"><small>Professor Layton and the</small><span class="brass-text">New World of Steam</span><br>em português!</h1>
       <p class="sub">Tradução de fã completa para <strong>português do Brasil</strong>: história, diálogos, <strong>todos os enigmas</strong>, casos de dedução, menus e até as imagens com texto. É só instalar e jogar.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="https://github.com/lfguerino/traducao-pt-br-professor-layton-new-world-steam/releases/latest">
+        <a class="btn btn-primary" href="https://github.com/lfguerino/traducao-pt-br-professor-layton-new-world-steam/releases/latest" data-dl="hero">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
           Baixar o instalador
         </a>
@@ -428,7 +428,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2 class="section-title display">Três passos e <span class="brass-text">pronto</span></h2>
     </div>
     <div class="steps">
-      <div class="step reveal"><h3>Baixe o instalador</h3><p>Na página de <a href="https://github.com/lfguerino/traducao-pt-br-professor-layton-new-world-steam/releases/latest" style="color:var(--brass2)">Releases</a>, baixe o arquivo <code>Instalar_Traducao_Professor_Layton_NWS.exe</code>.</p></div>
+      <div class="step reveal"><h3>Baixe o instalador</h3><p>Na página de <a href="https://github.com/lfguerino/traducao-pt-br-professor-layton-new-world-steam/releases/latest" data-dl="passos" style="color:var(--brass2)">Releases</a>, baixe o arquivo <code>Instalar_Traducao_Professor_Layton_NWS.exe</code>.</p></div>
       <div class="step reveal"><h3>Execute com o jogo fechado</h3><p>O assistente encontra a pasta do jogo na Steam sozinho, e você também pode escolher outra. Clique em <b>Instalar</b>.</p></div>
       <div class="step reveal"><h3>Jogue em English (US)</h3><p>Abra o jogo e, nas opções, deixe o idioma em <b>English (US)</b>. Os textos aparecem em português.</p></div>
     </div>
@@ -463,7 +463,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2 class="display">Um cavalheiro <span class="brass-text">nunca recusa</span> um bom enigma.</h2>
       <p>Baixe agora e jogue a nova aventura do Professor Layton e do Luke em português.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="https://github.com/lfguerino/traducao-pt-br-professor-layton-new-world-steam/releases/latest">
+        <a class="btn btn-primary" href="https://github.com/lfguerino/traducao-pt-br-professor-layton-new-world-steam/releases/latest" data-dl="final">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
           Baixar o instalador
         </a>
@@ -492,6 +492,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script>
 const STATIC=location.search.includes('static');
+document.querySelectorAll('[data-dl]').forEach(a=>a.addEventListener('click',()=>dataLayer.push({event:'clique_download',local_botao:a.dataset.dl})));
 document.documentElement.classList.add(STATIC?'static':'js');
 // nav ao rolar
 const nav=document.getElementById('nav');
